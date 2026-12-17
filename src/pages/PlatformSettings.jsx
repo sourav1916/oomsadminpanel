@@ -39,7 +39,7 @@ export default function PlatformSettings() {
       const nextForm = {};
       nextGroups.forEach((g) =>
         g.fields.forEach((f) => {
-          nextForm[f.key] = f.type === "secret" ? "" : f.value || "";
+          nextForm[f.key] = f.value || "";
         })
       );
       setGroups(nextGroups);
@@ -68,7 +68,8 @@ export default function PlatformSettings() {
     return Object.entries(form).some(([key, value]) => {
       const field = fieldByKey[key];
       if (!field) return false;
-      if (field.type === "secret") return String(value || "").trim() !== "";
+      // a blank secret means "keep", so only a new non-empty value counts as a change
+      if (field.type === "secret") return String(value || "").trim() !== "" && value !== field.value;
       return String(value ?? "") !== String(field.value ?? "");
     });
   }, [form, fieldByKey, clearKeys]);
@@ -79,8 +80,9 @@ export default function PlatformSettings() {
   };
 
   const toggleClear = (key) => {
-    setClearKeys((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]));
-    setForm((prev) => ({ ...prev, [key]: "" }));
+    const restoring = clearKeys.includes(key);
+    setClearKeys((prev) => (restoring ? prev.filter((k) => k !== key) : [...prev, key]));
+    setForm((prev) => ({ ...prev, [key]: restoring ? fieldByKey[key]?.value || "" : "" }));
   };
 
   const handleSave = async () => {
@@ -89,7 +91,7 @@ export default function PlatformSettings() {
       const field = fieldByKey[key];
       if (!field || clearKeys.includes(key)) return;
       if (field.type === "secret") {
-        if (String(value || "").trim()) values[key] = String(value).trim();
+        if (String(value || "").trim() && value !== field.value) values[key] = String(value).trim();
       } else if (String(value ?? "") !== String(field.value ?? "")) {
         values[key] = value;
       }
@@ -138,7 +140,7 @@ export default function PlatformSettings() {
     const value = form[field.key] ?? "";
     const clearing = clearKeys.includes(field.key);
     const isSecret = field.type === "secret";
-    const inputType = isSecret ? "password" : field.type === "number" ? "number" : field.type === "url" ? "url" : "text";
+    const inputType = field.type === "number" ? "number" : field.type === "url" ? "url" : "text";
 
     return (
       <div key={field.key} className={clearing ? "opacity-70" : ""}>
@@ -211,6 +213,7 @@ export default function PlatformSettings() {
 
   return (
     <ManagementHub
+      editLock
       eyebrow="Configuration"
       title="Platform Settings"
       description="Integration URLs, API keys and app-wide values used by the server. These replace the old SERVER/.env entries; changes apply within a minute without a restart."

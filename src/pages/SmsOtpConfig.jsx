@@ -49,7 +49,7 @@ export default function SmsOtpConfig() {
         auth_token_masked: row.auth_token_masked || "",
       });
       setForm({
-        auth_token: "",
+        auth_token: row.auth_token || "",
         sender_id: row.sender_id || "",
         entity_id: row.entity_id || "",
         route: row.route || "dlt",
@@ -100,7 +100,6 @@ export default function SmsOtpConfig() {
         throw new Error(data.message || "Save failed");
       }
       toast.success("OTP SMS config saved");
-      setForm((prev) => ({ ...prev, auth_token: "" }));
       fetchConfig();
     } catch (err) {
       toast.error(err.message || "Failed to save config");
@@ -111,6 +110,7 @@ export default function SmsOtpConfig() {
 
   return (
     <ManagementHub
+      editLock
       eyebrow="Configuration"
       title="OTP SMS Config"
       description="Platform Fast2SMS account used for login, registration, portal and contact-change OTPs on every panel. Branch notification SMS is configured per office."
@@ -135,7 +135,7 @@ export default function SmsOtpConfig() {
             <div>
               <label className="admin-label">Auth token</label>
               <input
-                type="password"
+                type="text"
                 value={form.auth_token}
                 onChange={(e) => setForm((prev) => ({ ...prev, auth_token: e.target.value }))}
                 placeholder={

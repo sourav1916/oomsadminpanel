@@ -206,6 +206,7 @@ export default function HelpSupportConfig() {
 
   return (
     <ManagementHub
+      editLock
       eyebrow="Configuration"
       title="Help & Support"
       description="Contact details and FAQs shown on the CLIENT Help & Support page."

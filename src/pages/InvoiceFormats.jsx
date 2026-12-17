@@ -153,6 +153,7 @@ export default function InvoiceFormats() {
 
   return (
     <ManagementHub
+      editLock
       eyebrow="Settings"
       title="Invoice formats"
       description="Edit the HTML for an existing format. Copy the AI prompt when you want another design, then paste the HTML the AI returns into this form."

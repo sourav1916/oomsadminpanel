@@ -256,6 +256,7 @@ export default function SmsSystemTemplates() {
 
   return (
     <ManagementHub
+      editLock
       eyebrow="Configuration"
       title="OOMS System SMS Templates"
       description="Global Fast2SMS / DLT templates for the OOMS System SMS channel."

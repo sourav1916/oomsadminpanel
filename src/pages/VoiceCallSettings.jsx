@@ -41,8 +41,8 @@ export default function VoiceCallSettings() {
       setSettings(row);
       setForm({
         server_url: row.server_url || "",
-        api_key: "",
-        api_secret: "",
+        api_key: row.api_key || "",
+        api_secret: row.api_secret || "",
         enabled: Boolean(row.enabled),
       });
     } catch (error) {
@@ -116,6 +116,7 @@ export default function VoiceCallSettings() {
 
   return (
     <ManagementHub
+      editLock
       eyebrow="Configuration"
       title="App-to-app Voice Calls"
       description="Configure the LiveKit provider used for secure browser-to-mobile audio calls."
@@ -170,11 +171,11 @@ export default function VoiceCallSettings() {
             <label htmlFor="voice-call-api-key" className="admin-label">LiveKit API key</label>
             <input
               id="voice-call-api-key"
-              type="password"
+              type="text"
               value={form.api_key}
               onChange={(event) => setForm((current) => ({ ...current, api_key: event.target.value }))}
               placeholder={settings.has_api_key ? "••••••••••••••••" : "Enter API key"}
-              autoComplete="new-password"
+              autoComplete="off"
               required={!settings.has_api_key}
               className="admin-input"
               disabled={saving}
@@ -188,11 +189,11 @@ export default function VoiceCallSettings() {
             <label htmlFor="voice-call-api-secret" className="admin-label">LiveKit API secret</label>
             <input
               id="voice-call-api-secret"
-              type="password"
+              type="text"
               value={form.api_secret}
               onChange={(event) => setForm((current) => ({ ...current, api_secret: event.target.value }))}
               placeholder={settings.has_api_secret ? "••••••••••••••••" : "Enter API secret"}
-              autoComplete="new-password"
+              autoComplete="off"
               required={!settings.has_api_secret}
               className="admin-input"
               disabled={saving}

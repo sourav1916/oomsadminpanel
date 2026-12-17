@@ -56,8 +56,8 @@ export default function RazorpayConfig() {
       });
       setForm({
         key_id: row.key_id || "",
-        key_secret: "",
-        webhook_secret: "",
+        key_secret: row.key_secret || "",
+        webhook_secret: row.webhook_secret || "",
         webhook_url: row.webhook_url || row.default_webhook_url || "",
         status: row.status || "active",
       });
@@ -114,7 +114,6 @@ export default function RazorpayConfig() {
         throw new Error(data.message || "Save failed");
       }
       toast.success("Razorpay config saved");
-      setForm((prev) => ({ ...prev, key_secret: "", webhook_secret: "" }));
       fetchConfig();
     } catch (err) {
       toast.error(err.message || "Failed to save config");
@@ -174,6 +173,7 @@ export default function RazorpayConfig() {
 
   return (
     <ManagementHub
+      editLock
       eyebrow="Configuration"
       title="Razorpay Payment Gateway"
       description="Platform Razorpay Key ID, Key Secret, and webhook secret used for subscriptions and wallet top-ups."
@@ -252,7 +252,7 @@ export default function RazorpayConfig() {
             <div>
               <label className="admin-label">Key Secret</label>
               <input
-                type="password"
+                type="text"
                 value={form.key_secret}
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, key_secret: e.target.value }))
@@ -264,7 +264,7 @@ export default function RazorpayConfig() {
                 }
                 className="admin-input"
                 disabled={loading || saving}
-                autoComplete="new-password"
+                autoComplete="off"
               />
               <p className="mt-1 text-xs text-admin-muted">
                 API Key Secret from Razorpay Dashboard → Settings → API Keys (not the webhook secret).
@@ -274,7 +274,7 @@ export default function RazorpayConfig() {
             <div>
               <label className="admin-label">Webhook Secret</label>
               <input
-                type="password"
+                type="text"
                 value={form.webhook_secret}
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, webhook_secret: e.target.value }))
@@ -286,7 +286,7 @@ export default function RazorpayConfig() {
                 }
                 className="admin-input"
                 disabled={loading || saving}
-                autoComplete="new-password"
+                autoComplete="off"
               />
             </div>
 

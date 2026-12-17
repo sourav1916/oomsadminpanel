@@ -529,6 +529,7 @@ export default function WpSystemTemplates() {
 
   return (
     <ManagementHub
+      editLock
       eyebrow="Configuration"
       title="OOMS System WhatsApp Templates"
       description="Import APPROVED OneChatting templates (project token) and map body variables to OOMS notification fields."

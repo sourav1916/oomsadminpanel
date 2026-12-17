@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import RefreshButton from './RefreshButton';
 
 function joinClasses(...classes) {
@@ -23,8 +23,12 @@ export default function ManagementHub({
   className = '',
   contentClassName = '',
   widthClassName = 'max-w-[1600px]',
+  editLock = false,
 }) {
   void accent;
+  // editLock pages open read-only; the admin flips the switch to edit.
+  const [editing, setEditing] = useState(false);
+  const locked = editLock && !editing;
 
   return (
     <div className={joinClasses('min-h-0', className)}>
@@ -46,7 +50,7 @@ export default function ManagementHub({
             )}
           </div>
 
-          {(summary || actions || onRefresh) && (
+          {(summary || actions || onRefresh || editLock) && (
             <div className="flex flex-col items-stretch gap-3 sm:items-end">
               {summary}
               <div className="flex flex-wrap items-center justify-end gap-2">
@@ -60,7 +64,23 @@ export default function ManagementHub({
                     {refreshLabel}
                   </RefreshButton>
                 )}
-                {actions}
+                {editLock && (
+                  <label className="inline-flex cursor-pointer select-none items-center gap-2 text-xs font-semibold text-admin-text-sub">
+                    <input
+                      type="checkbox"
+                      role="switch"
+                      className="peer sr-only"
+                      checked={editing}
+                      onChange={(e) => setEditing(e.target.checked)}
+                      aria-label="Edit mode"
+                    />
+                    <span className="relative h-5 w-9 rounded-full bg-admin-border transition-colors after:absolute after:left-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-transform peer-checked:bg-admin-accent peer-checked:after:translate-x-4 peer-focus-visible:ring-2 peer-focus-visible:ring-admin-accent" />
+                    {editing ? 'Editing' : 'Read only'}
+                  </label>
+                )}
+                <fieldset disabled={locked} className="contents">
+                  {actions}
+                </fieldset>
               </div>
             </div>
           )}
@@ -97,7 +117,9 @@ export default function ManagementHub({
           </div>
         )}
 
-        <div className={contentClassName || ''}>{children}</div>
+        <fieldset disabled={locked} className={joinClasses('m-0 min-w-0 border-0 p-0', contentClassName)}>
+          {children}
+        </fieldset>
       </div>
     </div>
   );

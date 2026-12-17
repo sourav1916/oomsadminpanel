@@ -211,6 +211,7 @@ export default function WebsiteContactConfig() {
 
   return (
     <ManagementHub
+      editLock
       eyebrow="Configuration"
       title="Website Contact"
       description="Emails, phones, WhatsApp, addresses, and hours shown on the public OOMS website."

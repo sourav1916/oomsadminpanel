@@ -66,6 +66,7 @@ export default function CallSystemConfig() {
 
   return (
     <ManagementHub
+      editLock
       eyebrow="Configuration"
       title="OOMS System Call Config"
       description="Platform PBX initiate URL used by the OOMS System Call channel (branch tokens are configured per office)."

@@ -118,7 +118,7 @@ export default function CompanyMail() {
       port: String(row.port ?? 587),
       secure: Boolean(row.secure),
       username: row.username || "",
-      password: "",
+      password: row.password || "",
       from_email: row.from_email || "",
       from_name: row.from_name || "",
       reply_to: row.reply_to || "",
@@ -251,6 +251,7 @@ export default function CompanyMail() {
 
   return (
     <ManagementHub
+      editLock
       eyebrow="Configuration"
       title="Company Mail"
       description="Configure platform SMTP used for company emails (OTP, CA approval, invitations). Only the active config is used."
@@ -394,7 +395,7 @@ export default function CompanyMail() {
                       name: "password",
                       label: isEdit ? "Password (leave blank to keep)" : "Password *",
                       placeholder: "••••••••",
-                      type: "password",
+                      type: "text",
                     },
                     { name: "from_email", label: "From email *", placeholder: "noreply@domain.com" },
                     { name: "from_name", label: "From name", placeholder: "OOMS" },

@@ -179,6 +179,7 @@ export default function WebsiteLegalPages() {
   return (
     <>
       <ManagementHub
+        editLock
         eyebrow="Configuration"
         title="Website Legal Pages"
         description="Privacy, terms, refunds, and other legal content shown on the public OOMS website."
